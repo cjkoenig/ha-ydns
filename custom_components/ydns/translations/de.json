@@ -1,0 +1,150 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "YDNS-CNAME-Verwaltung einrichten",
+        "description": "Lege bei ydns.io unter Mein Konto → API-Schlüssel einen API-Schlüssel an und füge ihn hier ein. Der Schlüssel wird nur lesend geprüft; bei YDNS wird nichts verändert.",
+        "data": {
+          "api_key": "API-Schlüssel"
+        }
+      },
+      "reconfigure": {
+        "title": "YDNS-API-Schlüssel ändern",
+        "description": "Gib einen neuen API-Schlüssel ein. Er wird nur lesend geprüft.",
+        "data": {
+          "api_key": "API-Schlüssel"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "API-Schlüssel ungültig. Verwende einen regulären YDNS-API-v2-Schlüssel.",
+      "forbidden": "Keine Schreibrechte oder Zone ist schreibgeschützt.",
+      "not_found": "Zone oder DNS-Eintrag nicht mehr verfügbar.",
+      "invalid_request": "YDNS hat die Anfrage abgelehnt.",
+      "rate_limited": "YDNS-Anfragelimit erreicht. Versuche es später erneut.",
+      "connection_error": "Keine Verbindung zu YDNS möglich. Prüfe den Eintrag bei YDNS vor einem erneuten Versuch.",
+      "server_error": "YDNS-Serverfehler. Prüfe den Eintrag bei YDNS vor einem erneuten Versuch.",
+      "unexpected_response": "Unerwartete Antwort von YDNS. Prüfe den Eintrag bei YDNS vor einem erneuten Versuch."
+    },
+    "abort": {
+      "already_configured": "YDNS CNAME ist bereits eingerichtet. Den API-Schlüssel änderst du über Neu konfigurieren.",
+      "reconfigure_successful": "API-Schlüssel aktualisiert."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "DNS-Zone auswählen",
+        "description": "Die Zonen werden live von YDNS geladen. Nur CNAME-Einträge, die diese Integration selbst erstellt hat, können verändert werden; alle anderen Einträge sind schreibgeschützt.",
+        "data": {
+          "zone": "DNS-Zone"
+        }
+      },
+      "zone_menu": {
+        "title": "CNAME-Verwaltung",
+        "description": "Zone: **{zone}**",
+        "menu_options": {
+          "list": "CNAME-Einträge anzeigen",
+          "add": "CNAME hinzufügen",
+          "edit_select": "Eigenen CNAME bearbeiten",
+          "delete_select": "Eigenen CNAME löschen",
+          "init": "Andere DNS-Zone wählen",
+          "done": "Schließen"
+        }
+      },
+      "list": {
+        "title": "CNAME-Einträge",
+        "description": "**Zone: {zone}**\n\n**Eigene, bearbeitbare Einträge:**\n\n{managed}\n\n**Geschützte Einträge (nur Lesen):**\n\n{protected}\n\nAbsenden bringt dich zurück zur CNAME-Verwaltung."
+      },
+      "add": {
+        "title": "CNAME hinzufügen",
+        "description": "Zone: {zone}. Gib einen relativen Namen (z. B. git) oder einen vollständigen Namen mit abschließendem Punkt ein. Das Ziel ist standardmäßig die Zone. Bestehende Einträge werden niemals überschrieben.",
+        "data": {
+          "name": "Name / Subdomain",
+          "target": "Ziel (Hostname)",
+          "ttl": "TTL (s)"
+        }
+      },
+      "edit": {
+        "title": "Eigenen CNAME bearbeiten",
+        "description": "Zone: {zone}. Nur von dieser Integration erstellte und seitdem nicht anderweitig veränderte Einträge sind bearbeitbar.",
+        "data": {
+          "name": "Name / Subdomain",
+          "target": "Ziel (Hostname)",
+          "ttl": "TTL (s)"
+        }
+      },
+      "edit_select": {
+        "title": "CNAME zum Bearbeiten auswählen",
+        "data": {
+          "record": "Eigener CNAME"
+        }
+      },
+      "delete_select": {
+        "title": "CNAME zum Löschen auswählen",
+        "data": {
+          "record": "Eigener CNAME"
+        }
+      },
+      "delete_confirm": {
+        "title": "CNAME wirklich löschen?",
+        "description": "Der Eintrag **{record}** wird bei YDNS gelöscht. Andere Einträge bleiben unverändert.",
+        "data": {
+          "confirm": "Ich bestätige das Löschen dieses CNAME-Eintrags"
+        }
+      },
+      "created": {
+        "title": "CNAME erstellt",
+        "description": "YDNS hat die Änderung bestätigt: {record}. Die DNS-Verbreitung kann etwas dauern. Absenden bringt dich zurück zur CNAME-Verwaltung."
+      },
+      "updated": {
+        "title": "CNAME aktualisiert",
+        "description": "YDNS hat die Änderung bestätigt: {record}. Die DNS-Verbreitung kann etwas dauern. Absenden bringt dich zurück zur CNAME-Verwaltung."
+      },
+      "deleted": {
+        "title": "CNAME gelöscht",
+        "description": "YDNS hat die Änderung bestätigt: {record}. Die DNS-Verbreitung kann etwas dauern. Absenden bringt dich zurück zur CNAME-Verwaltung."
+      }
+    },
+    "error": {
+      "invalid_auth": "API-Schlüssel ungültig. Verwende einen regulären YDNS-API-v2-Schlüssel.",
+      "forbidden": "Keine Schreibrechte oder Zone ist schreibgeschützt.",
+      "not_found": "Zone oder DNS-Eintrag nicht mehr verfügbar.",
+      "conflict": "Der Name ist bereits durch einen anderen Eintrag belegt. Nichts wurde überschrieben.",
+      "protected": "Dieser Eintrag ist geschützt oder wurde außerhalb der Integration geändert. Keine Änderung durchgeführt.",
+      "tracking_failed": "Verwaltungsnachweis konnte nicht gespeichert oder überprüft werden. Prüfe YDNS vor einem weiteren Versuch. Betroffene Einträge bleiben geschützt.",
+      "confirmation_required": "Bitte bestätige das Löschen ausdrücklich.",
+      "no_zones": "Für diesen API-Schlüssel wurden keine DNS-Zonen gefunden.",
+      "no_managed": "In dieser Zone gibt es keine von der Integration erstellten CNAME-Einträge.",
+      "not_ready": "Die Integration ist nicht geladen. Lade sie neu und versuche es erneut.",
+      "invalid_request": "YDNS hat die Anfrage abgelehnt.",
+      "rate_limited": "YDNS-Anfragelimit erreicht. Versuche es später erneut.",
+      "connection_error": "Keine Verbindung zu YDNS möglich. Prüfe den Eintrag bei YDNS vor einem erneuten Versuch.",
+      "server_error": "YDNS-Serverfehler. Prüfe den Eintrag bei YDNS vor einem erneuten Versuch.",
+      "unexpected_response": "Unerwartete Antwort von YDNS. Prüfe den Eintrag bei YDNS vor einem erneuten Versuch.",
+      "invalid_name": "Ungültiger DNS-Name.",
+      "outside_zone": "Der vollständige Name liegt außerhalb der gewählten Zone.",
+      "invalid_target": "Gib einen gültigen Ziel-Hostnamen an, keine IP-Adresse oder URL.",
+      "invalid_ttl": "Ungültige TTL.",
+      "apex_forbidden": "Ein CNAME direkt auf der Zone (Apex) ist nicht zulässig.",
+      "cname_loop": "CNAME-Schleife erkannt."
+    },
+    "abort": {
+      "done": "CNAME-Verwaltung geschlossen.",
+      "invalid_auth": "API-Schlüssel ungültig. Verwende einen regulären YDNS-API-v2-Schlüssel.",
+      "forbidden": "Keine Schreibrechte oder Zone ist schreibgeschützt.",
+      "not_found": "Zone oder DNS-Eintrag nicht mehr verfügbar.",
+      "conflict": "Der Name ist bereits durch einen anderen Eintrag belegt. Nichts wurde überschrieben.",
+      "protected": "Dieser Eintrag ist geschützt oder wurde außerhalb der Integration geändert. Keine Änderung durchgeführt.",
+      "tracking_failed": "Verwaltungsnachweis konnte nicht gespeichert oder überprüft werden. Prüfe YDNS vor einem weiteren Versuch. Betroffene Einträge bleiben geschützt.",
+      "no_zones": "Für diesen API-Schlüssel wurden keine DNS-Zonen gefunden.",
+      "no_managed": "In dieser Zone gibt es keine von der Integration erstellten CNAME-Einträge.",
+      "not_ready": "Die Integration ist nicht geladen. Lade sie neu und versuche es erneut.",
+      "invalid_request": "YDNS hat die Anfrage abgelehnt.",
+      "rate_limited": "YDNS-Anfragelimit erreicht. Versuche es später erneut.",
+      "connection_error": "Keine Verbindung zu YDNS möglich. Prüfe den Eintrag bei YDNS vor einem erneuten Versuch.",
+      "server_error": "YDNS-Serverfehler. Prüfe den Eintrag bei YDNS vor einem erneuten Versuch.",
+      "unexpected_response": "Unerwartete Antwort von YDNS. Prüfe den Eintrag bei YDNS vor einem erneuten Versuch."
+    }
+  }
+}

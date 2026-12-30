@@ -1,0 +1,150 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up YDNS CNAME manager",
+        "description": "Create an API key at ydns.io under Account → API keys and paste it here. The key is checked with a read-only request; nothing is changed at YDNS.",
+        "data": {
+          "api_key": "API key"
+        }
+      },
+      "reconfigure": {
+        "title": "Change YDNS API key",
+        "description": "Enter a new API key. It is checked with a read-only request.",
+        "data": {
+          "api_key": "API key"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Invalid API key. Use a regular YDNS API v2 key.",
+      "forbidden": "No write permission, or the zone is read-only.",
+      "not_found": "Zone or DNS record is no longer available.",
+      "invalid_request": "YDNS rejected the request.",
+      "rate_limited": "YDNS rate limit reached. Try again later.",
+      "connection_error": "Could not connect to YDNS. Check the record at YDNS before retrying.",
+      "server_error": "YDNS server error. Check the record at YDNS before retrying.",
+      "unexpected_response": "Unexpected response from YDNS. Check the record at YDNS before retrying."
+    },
+    "abort": {
+      "already_configured": "YDNS CNAME is already set up. Use Reconfigure to change the API key.",
+      "reconfigure_successful": "API key updated."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Select DNS zone",
+        "description": "Zones are loaded live from YDNS. Only CNAME records created by this integration can be changed; all other records are read-only.",
+        "data": {
+          "zone": "DNS zone"
+        }
+      },
+      "zone_menu": {
+        "title": "CNAME manager",
+        "description": "Zone: **{zone}**",
+        "menu_options": {
+          "list": "Show CNAME records",
+          "add": "Add CNAME",
+          "edit_select": "Edit managed CNAME",
+          "delete_select": "Delete managed CNAME",
+          "init": "Choose another DNS zone",
+          "done": "Close"
+        }
+      },
+      "list": {
+        "title": "CNAME records",
+        "description": "**Zone: {zone}**\n\n**Managed, editable records:**\n\n{managed}\n\n**Protected records (read-only):**\n\n{protected}\n\nSubmit to return to the CNAME manager."
+      },
+      "add": {
+        "title": "Add CNAME",
+        "description": "Zone: {zone}. Enter a relative name (e.g. git) or a fully qualified name with a trailing dot. The target defaults to the zone. Existing records are never overwritten.",
+        "data": {
+          "name": "Name / subdomain",
+          "target": "Target (hostname)",
+          "ttl": "TTL (s)"
+        }
+      },
+      "edit": {
+        "title": "Edit managed CNAME",
+        "description": "Zone: {zone}. Only records created by this integration and not changed elsewhere since can be edited.",
+        "data": {
+          "name": "Name / subdomain",
+          "target": "Target (hostname)",
+          "ttl": "TTL (s)"
+        }
+      },
+      "edit_select": {
+        "title": "Select CNAME to edit",
+        "data": {
+          "record": "Managed CNAME"
+        }
+      },
+      "delete_select": {
+        "title": "Select CNAME to delete",
+        "data": {
+          "record": "Managed CNAME"
+        }
+      },
+      "delete_confirm": {
+        "title": "Really delete CNAME?",
+        "description": "The record **{record}** will be deleted at YDNS. No other record is changed.",
+        "data": {
+          "confirm": "I confirm deletion of this CNAME record"
+        }
+      },
+      "created": {
+        "title": "CNAME created",
+        "description": "YDNS confirmed the change: {record}. DNS propagation may take a while. Submit to return to the CNAME manager."
+      },
+      "updated": {
+        "title": "CNAME updated",
+        "description": "YDNS confirmed the change: {record}. DNS propagation may take a while. Submit to return to the CNAME manager."
+      },
+      "deleted": {
+        "title": "CNAME deleted",
+        "description": "YDNS confirmed the change: {record}. DNS propagation may take a while. Submit to return to the CNAME manager."
+      }
+    },
+    "error": {
+      "invalid_auth": "Invalid API key. Use a regular YDNS API v2 key.",
+      "forbidden": "No write permission, or the zone is read-only.",
+      "not_found": "Zone or DNS record is no longer available.",
+      "conflict": "The name is already in use by another record. Nothing was overwritten.",
+      "protected": "This record is protected or was changed outside this integration. Nothing was changed.",
+      "tracking_failed": "Ownership tracking could not be saved or verified. Check YDNS before retrying. Affected records stay protected.",
+      "confirmation_required": "Please confirm the deletion explicitly.",
+      "no_zones": "No accessible DNS zones found for this API key.",
+      "no_managed": "There are no CNAME records created by this integration in this zone.",
+      "not_ready": "The integration is not loaded. Reload it and try again.",
+      "invalid_request": "YDNS rejected the request.",
+      "rate_limited": "YDNS rate limit reached. Try again later.",
+      "connection_error": "Could not connect to YDNS. Check the record at YDNS before retrying.",
+      "server_error": "YDNS server error. Check the record at YDNS before retrying.",
+      "unexpected_response": "Unexpected response from YDNS. Check the record at YDNS before retrying.",
+      "invalid_name": "Invalid DNS name.",
+      "outside_zone": "The absolute name is outside the selected zone.",
+      "invalid_target": "Enter a valid target hostname, not an IP address or URL.",
+      "invalid_ttl": "Invalid TTL.",
+      "apex_forbidden": "A CNAME at the zone apex is not allowed.",
+      "cname_loop": "CNAME loop detected."
+    },
+    "abort": {
+      "done": "CNAME manager closed.",
+      "invalid_auth": "Invalid API key. Use a regular YDNS API v2 key.",
+      "forbidden": "No write permission, or the zone is read-only.",
+      "not_found": "Zone or DNS record is no longer available.",
+      "conflict": "The name is already in use by another record. Nothing was overwritten.",
+      "protected": "This record is protected or was changed outside this integration. Nothing was changed.",
+      "tracking_failed": "Ownership tracking could not be saved or verified. Check YDNS before retrying. Affected records stay protected.",
+      "no_zones": "No accessible DNS zones found for this API key.",
+      "no_managed": "There are no CNAME records created by this integration in this zone.",
+      "not_ready": "The integration is not loaded. Reload it and try again.",
+      "invalid_request": "YDNS rejected the request.",
+      "rate_limited": "YDNS rate limit reached. Try again later.",
+      "connection_error": "Could not connect to YDNS. Check the record at YDNS before retrying.",
+      "server_error": "YDNS server error. Check the record at YDNS before retrying.",
+      "unexpected_response": "Unexpected response from YDNS. Check the record at YDNS before retrying."
+    }
+  }
+}
