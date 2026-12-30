@@ -1,6 +1,9 @@
 {
   "domain": "ydns",
   "name": "YDNS CNAME",
+  "categories": [
+    "computers_network.cloud_developer_tools"
+  ],
   "codeowners": [
     "@cjkoenig"
   ],
